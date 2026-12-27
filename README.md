@@ -62,7 +62,15 @@ Exit codes:
 - `1`: Vulnerable package or binary detected.
 - `2`: Incomplete or inconclusive checks.
 
-Repository metadata may be outdated or unavailable. Unverified package builds are reported as unknown. Absence of a known signature does not rule out compromise. Non-Debian package-manager paths still require live distribution testing.
+Repository metadata may be outdated or unavailable. Unverified package builds are reported as unknown. Absence of a known signature does not rule out compromise. 
+
+Live testing on v1.0.0:
+
+- Debian 12 (Bookworm): PASS.
+- CentOS Stream 9: PASS.
+- Fedora 41 (container image): PASS, with a repository output formatting issue addressed in v1.0.1.
+
+The v1.0.1 fix still requires a live retest on Fedora. Other package-manager paths require live distribution testing.
 
 Reference: [Debian Security Tracker](https://security-tracker.debian.org/tracker/CVE-2026-159651).
 
