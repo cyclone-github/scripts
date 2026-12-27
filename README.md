@@ -30,6 +30,7 @@ Scripts that install software or modify system configuration may need to be run 
 
 | Script | Language | Description |
 |---|---|---|
+| [`anacron_cve-2026-159651-detect.sh`](anacron_cve-2026-159651-detect.sh) | Bash | Checks Linux systems for indicators associated with CVE-2026-159651 |
 | [`check_blockchain_hash.sh`](check_blockchain_hash.sh) | Bash | Checks whether a Blockchain wallet hash was extracted correctly and converts it when necessary |
 | [`crack_umbraco_hmacsha256.php`](crack_umbraco_hmacsha256.php) | PHP | Checks wordlist candidates against Umbraco HMAC-SHA256 password hashes |
 | [`go_compiler.sh`](go_compiler.sh) | Bash | Cross-compiles Go applications for Linux, Windows and macOS |
@@ -42,6 +43,28 @@ Scripts that install software or modify system configuration may need to be run 
 | [`xz_cve-2024-3094-detect.sh`](xz_cve-2024-3094-detect.sh) | Bash | Checks Linux systems for indicators associated with CVE-2024-3094 |
 
 ## Script Documentation
+
+### anacron_cve-2026-159651-detect.sh
+
+Checks Linux systems for indicators associated with CVE-2026-159651, including installed Anacron packages, cached repository versions and known binary signatures.
+
+Supports APT/dpkg, RPM (DNF, DNF5, YUM and Zypper), Pacman, APK and XBPS. Requires Bash and standard Linux utilities. No root privileges or repository refresh are required.
+
+Run:
+
+```bash
+bash anacron_cve-2026-159651-detect.sh
+```
+
+Exit codes:
+
+- `0`: No known vulnerable version or signature detected.
+- `1`: Vulnerable package or binary detected.
+- `2`: Incomplete or inconclusive checks.
+
+Repository metadata may be outdated or unavailable. Unverified package builds are reported as unknown. Absence of a known signature does not rule out compromise. Non-Debian package-manager paths still require live distribution testing.
+
+Reference: [Debian Security Tracker](https://security-tracker.debian.org/tracker/CVE-2026-159651).
 
 ### check_blockchain_hash.sh
 
